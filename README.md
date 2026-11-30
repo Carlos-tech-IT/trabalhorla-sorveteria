@@ -1007,7 +1007,67 @@ while (juiz) {
     // ============================================================
 
     case 2: {
+    
+    console.log(
+        "============= ESTOQUE ============="
+      );
 
+      let pesoTotalAllSabores = somarValores(estoqueGramas);
+
+
+      for (let i = 0; i < sabores.length; i++) {
+
+        console.log(
+          `${sabores[i]}(${categorias[i]}): ${estoqueGramas[i] / 1000} Kg(${estoqueGramas[i]} gramas)`
+        );
+
+        if (estoqueGramas[i] <= limite_estoque_baixo) {
+
+          console.log(" ");
+
+          console.log(
+            `Alerta de estoque baixo !\nRepor ${sabores[i]} com urgência.`
+          );
+
+          console.log(" ");
+
+        }
+
+      }
+
+
+      console.log(" ");
+
+      console.log(
+        `Estoque total:${pesoTotalAllSabores / 1000}Kg (${pesoTotalAllSabores} gramas)`
+      );
+
+
+      // Mostra também quanto existe em cada categoria.
+
+      console.log("Estoque por categoria:");
+
+      let estoquePadrao = somarPorCategoria(
+        categorias,
+        estoqueGramas,
+        "Padrão"
+      );
+
+      let estoquePremium = somarPorCategoria(
+        categorias,
+        estoqueGramas,
+        "Premium"
+      );
+
+      console.log(
+        `Padrão: ${contarPorCategoria(categorias, "Padrão")} sabor(es) cadastrado(s) | ${estoquePadrao}g`
+      );
+
+      console.log(
+        `Premium: ${contarPorCategoria(categorias, "Premium")} sabor(es) cadastrado(s) | ${estoquePremium}g`
+      );
+
+      console.log(" ");
       
 
       break;
