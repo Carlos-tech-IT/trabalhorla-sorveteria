@@ -1108,6 +1108,26 @@ while (juiz) {
 
     case 5: {
 
+      console.log(
+        "============= CARDÁPIO ============="
+      );
+
+      for (let i = 0; i < sabores.length; i++) {
+
+        console.log(
+          `${i + 1}- ${sabores[i]} (${categorias[i]}): R$ ${valordoKg[i]}/kg`
+        );
+
+        if (estoqueGramas[i] == 0) {
+
+          console.log("   ESGOTADO");
+
+        }
+
+      }
+
+      console.log(" ");
+
       
 
       break;
