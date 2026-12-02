@@ -1141,6 +1141,97 @@ while (juiz) {
 
     case 6: {
 
+      console.log(
+        "============= FECHAMENTO DO MÊS ============="
+      );
+
+      if (diaAtual == diaInicioMes) {
+
+        console.log(
+          "Não há dias novos para fechar.\nRealize vendas (opção 1) desde o último fechamento."
+        );
+
+        console.log(" ");
+
+      } else {
+
+        let faturamentosDoMes = [];
+
+        let vendasDoMesArray = [];
+
+
+        // Soma somente os dias que ainda não entraram em um fechamento mensal.
+
+        for (
+          let d = diaInicioMes;
+          d < diaAtual;
+          d++
+        ) {
+
+          faturamentosDoMes[faturamentosDoMes.length] =
+            historicoFaturamento[d];
+
+          vendasDoMesArray[vendasDoMesArray.length] =
+            historicoVendas[d];
+
+        }
+
+
+        let faturamentoDoMes = somarValores(
+          faturamentosDoMes
+        );
+
+        let vendasDoMes = somarValores(
+          vendasDoMesArray
+        );
+
+
+        faturamentoMensal[faturamentoMensal.length] =
+          faturamentoDoMes;
+
+
+        console.log(
+          `Mês ${faturamentoMensal.length} fechado!`
+        );
+
+        console.log(
+          `Dias: ${diaInicioMes + 1} a ${diaAtual}`
+        );
+
+        console.log(
+          `Vendas no mês: ${vendasDoMes}`
+        );
+
+        console.log(
+          `Faturamento do mês: R$ ${faturamentoDoMes}`
+        );
+
+
+        // O próximo mês começa depois do último dia fechado.
+
+        diaInicioMes = diaAtual;
+
+
+        console.log(
+          "============= MESES FECHADOS ============="
+        );
+
+        for (
+          let m = 0;
+          m < faturamentoMensal.length;
+          m++
+        ) {
+
+          console.log(
+            `Mês ${m + 1}: R$ ${faturamentoMensal[m]}`
+          );
+
+        }
+
+        console.log(" ");
+
+      }
+
      
 
       break;
